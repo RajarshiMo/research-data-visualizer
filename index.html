@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research Data Visualizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Data controls">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Research Data Visualizer</h1>
+            <p>Load, inspect, chart, and export datasets.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Dataset</h2>
+            <button class="ghost-button" id="sampleButton" type="button">Sample</button>
+          </div>
+          <label class="file-drop" for="fileInput">
+            <input id="fileInput" type="file" accept=".csv,text/csv" />
+            <span>Choose CSV file</span>
+            <small>or paste data below</small>
+          </label>
+          <textarea id="csvInput" spellcheck="false" aria-label="CSV input"></textarea>
+          <div class="button-row">
+            <button id="loadButton" type="button">Load Data</button>
+            <button id="clearButton" class="secondary-button" type="button">Clear</button>
+          </div>
+          <p id="loadStatus" class="status" role="status"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Chart Setup</h2>
+          <label>
+            Chart type
+            <select id="chartType">
+              <option value="line">Line</option>
+              <option value="bar">Bar</option>
+              <option value="scatter">Scatter</option>
+            </select>
+          </label>
+          <label>
+            X axis
+            <select id="xColumn"></select>
+          </label>
+          <label>
+            Y axis
+            <select id="yColumn"></select>
+          </label>
+          <label>
+            Group by
+            <select id="groupColumn"></select>
+          </label>
+          <label class="check-row">
+            <input id="showTrend" type="checkbox" checked />
+            <span>Show trend line</span>
+          </label>
+          <button id="exportButton" class="secondary-button" type="button">Export SVG</button>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Interactive analysis</p>
+            <h2 id="chartTitle">No dataset loaded</h2>
+          </div>
+          <div class="metric-strip" aria-label="Dataset metrics">
+            <div>
+              <span id="rowCount">0</span>
+              <small>Rows</small>
+            </div>
+            <div>
+              <span id="columnCount">0</span>
+              <small>Columns</small>
+            </div>
+            <div>
+              <span id="missingCount">0</span>
+              <small>Missing</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="chart-stage" aria-label="Generated chart">
+          <svg id="chart" role="img" aria-labelledby="chartTitle"></svg>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <h2>Preview</h2>
+              <span id="previewNote" class="subtle">First 8 rows</span>
+            </div>
+            <div class="table-wrap">
+              <table id="dataTable"></table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>Summary</h2>
+            <dl class="stats-list" id="statsList"></dl>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
